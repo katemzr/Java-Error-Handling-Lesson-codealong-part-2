@@ -1,5 +1,4 @@
 package org.example;
-
 import java.util.Scanner;
 
 public class Main {
@@ -8,13 +7,13 @@ public class Main {
             try {
                 run();
                 break;
-            } catch (Exception e) {
+            } catch (InvalidMenuChoiceException e) {
                 System.out.println("An error occurred: " + e.getMessage());
             }
         }
     }
 
-    public static void run() {
+    public static void run() throws InvalidMenuChoiceException {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Welcome to the student registration system!");
         System.out.println("1. Register a student");
@@ -29,8 +28,7 @@ public class Main {
         } else if (choice == 3) {
             System.exit(0);
         } else {
-            throw new Exception("Invalid input (1-3 required)")
+            throw new InvalidMenuChoiceException("Invalid input (1-3 required)");
         }
     }
 }
-//Once again, trying to connect to GitHub. Aaaaaaarrrrgh
